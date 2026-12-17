@@ -1,0 +1,106 @@
+/* Esrom Yohannes portfolio: custom styles (liquid chrome palette taken from the profile photo) */
+:root {
+  --ink: #0e0f12;
+  --graphite: #1b1d22;
+  --silver: #d9dce1;
+  --chalk: #f3f4f6;
+  --accent: #8fd8f0;
+  --bg: var(--ink);
+  --bg-alt: var(--graphite);
+  --text: var(--silver);
+  --heading: #ffffff;
+  --border: rgba(255, 255, 255, .14);
+}
+/* Light theme: switched on by classList.toggle("light-mode") in script.js */
+body.light-mode {
+  --bg: var(--chalk);
+  --bg-alt: #e4e6ea;
+  --text: #2a2d33;
+  --heading: #0e0f12;
+  --border: rgba(0, 0, 0, .15);
+  --accent: #1d6f8c;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background .3s, color .3s;
+}
+h1, h2, h3 { color: var(--heading); }
+h1, h2, .navbar-brand { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: .02em; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Navbar */
+.site-nav { background: rgba(14, 15, 18, .92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.12); }
+.site-nav .navbar-brand { color: #fff; font-size: 1.5rem; }
+.site-nav .nav-link { color: var(--silver); }
+.site-nav .nav-link:hover { color: #8fd8f0; }
+.site-nav .navbar-toggler { border-color: rgba(255,255,255,.4); }
+.site-nav .navbar-toggler-icon { filter: invert(1); }
+.theme-btn { min-width: 6.5rem; }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  padding: 7rem 0 4rem;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at 80% 20%, rgba(143, 216, 240, .12), transparent 45%), #0e0f12;
+  color: var(--silver);
+}
+body.light-mode .hero { background: radial-gradient(circle at 80% 20%, rgba(29,111,140,.15), transparent 45%), var(--chalk); color: #2a2d33; }
+body.light-mode .hero .btn-outline-light { color: #0e0f12; border-color: #0e0f12; }
+body.light-mode .hero .btn-outline-light:hover { background: #0e0f12; color: #fff; }
+.greeting { color: var(--accent); font-weight: 700; margin-bottom: .25rem; }
+.hero-title { font-size: clamp(3.2rem, 11vw, 7rem); line-height: 1; color: var(--heading); text-transform: uppercase; }
+.hero-role { font-size: 1.25rem; color: var(--heading); margin: 1rem 0; }
+.hero-text { max-width: 36rem; margin-bottom: 2rem; }
+.hero-photo { max-height: 560px; width: auto; border-radius: 1.25rem; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+
+/* Buttons */
+.btn-accent { background: var(--accent); color: #0e0f12; border: 0; font-weight: 700; }
+.btn-accent:hover, .btn-accent:focus { background: #fff; color: #0e0f12; }
+body.light-mode .btn-accent { color: #fff; }
+body.light-mode .btn-accent:hover { background: #0e0f12; color: #fff; }
+
+/* Sections */
+.section { padding: 5rem 0; background: var(--bg); }
+.section.alt { background: var(--bg-alt); }
+.section-title { font-size: clamp(2rem, 5vw, 3rem); text-transform: uppercase; margin-bottom: 2rem; }
+.fact-box { border: 1px solid var(--border); border-radius: .75rem; padding: 1.5rem; }
+.fact-box dt { color: var(--heading); font-weight: 700; }
+.fact-box dd { margin-bottom: .75rem; }
+
+/* Skills */
+.skill-label { font-size: 1rem; font-family: "DM Sans", sans-serif; font-weight: 700; margin-bottom: .4rem; }
+.progress { height: 1.4rem; background: var(--border); }
+.progress-bar { background: var(--accent); color: #0e0f12; font-weight: 700; }
+body.light-mode .progress-bar { color: #fff; }
+.skill-badge { background: transparent; border: 1px solid var(--accent); color: var(--accent); font-weight: 500; padding: .5rem .9rem; }
+
+/* Projects */
+.filter-btn { border: 1px solid var(--border); color: var(--text); }
+.filter-btn.active, .filter-btn:hover { background: var(--accent); color: #0e0f12; border-color: var(--accent); }
+body.light-mode .filter-btn.active, body.light-mode .filter-btn:hover { color: #fff; }
+.project-card { background: var(--bg-alt); border: 1px solid var(--border); color: var(--text); }
+.section:not(.alt) .project-card { background: var(--bg-alt); }
+.project-card .card-title { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: .02em; }
+.tech { font-size: .9rem; }
+
+/* Contact form */
+.form-control { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+.form-control:focus { background: var(--bg); color: var(--text); border-color: var(--accent); box-shadow: 0 0 0 .2rem rgba(143,216,240,.25); }
+.form-label { font-weight: 700; color: var(--heading); }
+#formFeedback { font-weight: 700; }
+#formFeedback.error { color: #e5484d; }
+#formFeedback.success { color: #2fa56b; }
+
+/* Footer (always dark) */
+.site-footer { background: #0e0f12; color: #d9dce1; padding: 2.5rem 0; border-top: 1px solid rgba(255,255,255,.12); }
+.site-footer a { color: #8fd8f0; }
+.site-footer .btn-outline-light { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
